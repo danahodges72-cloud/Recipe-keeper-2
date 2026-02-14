@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Recipe Keeper">
+    <title>My Recipe Keeper</title>
+    <link rel="manifest" id="manifest-placeholder">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' style='stop-color:%23feda75'/%3E%3Cstop offset='25%25' style='stop-color:%23fa7e1e'/%3E%3Cstop offset='50%25' style='stop-color:%23d62976'/%3E%3Cstop offset='75%25' style='stop-color:%23962fbf'/%3E%3Cstop offset='100%25' style='stop-color:%234f5bd5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3Ccircle cx='35' cy='45' r='13' fill='white'/%3E%3Ccircle cx='65' cy='45' r='13' fill='white'/%3E%3Ccircle cx='50' cy='32' r='13' fill='white'/%3E%3Crect x='18' y='60' width='64' height='11' fill='white' rx='2'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' style='stop-color:%23feda75'/%3E%3Cstop offset='25%25' style='stop-color:%23fa7e1e'/%3E%3Cstop offset='50%25' style='stop-color:%23d62976'/%3E%3Cstop offset='75%25' style='stop-color:%23962fbf'/%3E%3Cstop offset='100%25' style='stop-color:%234f5bd5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)' rx='40'/%3E%3Ccircle cx='63' cy='81' r='23' fill='white'/%3E%3Ccircle cx='117' cy='81' r='23' fill='white'/%3E%3Ccircle cx='90' cy='58' r='23' fill='white'/%3E%3Crect x='32' y='109' width='116' height='20' fill='white' rx='4'/%3E%3C/svg%3E">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #000;
+            color: white;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* Light Mode */
+        body.light-mode {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        body.light-mode .top-bar {
+            background: #fff;
+            border-bottom-color: #e0e0e0;
+        }
+
+        body.light-mode .top-btn {
+            background: #f0f0f0;
+            border-color: #e0e0e0;
+            color: #333;
+        }
+
+        body.light-mode .app-title {
+            color: #1a1a1a;
+        }
+
+        body.light-mode .recipe-card {
+            background: #f5f5f5;
+        }
+
+        body.light-mode .bottom-sheet {
+            background: #fff;
+        }
+
+        body.light-mode .modal {
+            background: #f5f5f5;
+        }
+
+        body.light-mode .form-input,
+        body.light-mode .form-select,
+        body.light-mode .form-textarea {
+            background: #fff;
+            border-color: #e0e0e0;
+            color: #333;
+        }
+
+        /* Install Banner */
+        .install-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2c5f2d;
+            color: white;
+            padding: 16px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+        }
+
+        .install-banner.show {
+            display: flex;
+        }
+
+        .install-text {
+            flex: 1;
+            margin-right: 12px;
+        }
+
+        .install-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .install-subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .install-btn {
+            padding: 10px 20px;
+            background: white;
+            color: #2c5f2d;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .install-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0 8px;
+            margin-left: 8px;
+        }
+
+        /* Header */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #1a1a1a;
+            z-index: 500;
+            padding: 20px;
+            border-bottom: 2px solid #444;
+        }
+
+        .header-content {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .app-subtitle {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .top-btn {
+            flex: 1;
+            max-width: 120px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #2a2a2a;
+            border: 2px solid #3a3a3a;
+            color: white;
+            font-size: 16px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* Feed */
+        .feed {
+            position: fixed;
+            top: 160px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 160px);
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .feed::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Recipe Card */
+        .recipe-card {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 160px);
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .recipe-media {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recipe-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            background: linear-gradient(135deg, #2c5f2d 0%, #4a7c4b 50%, #68a869 100%);
+        }
+
+        .recipe-info {
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            right: 80px;
+        }
+
+        .recipe-category {
+            background: rgba(255,255,255,0.9);
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .recipe-name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .recipe-preview {
+            font-size: 14px;
+            opacity: 0.9;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Side Actions */
+        .side-actions {
+            position: absolute;
+            bottom: 80px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .action-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .action-btn.liked .action-icon {
+            background: #ff3b5c;
+        }
+
+        /* Bottom Sheet */
+        .bottom-sheet {
+            position: fixed;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            max-height: 85vh;
+            background: #1a1a1a;
+            border-radius: 20px 20px 0 0;
+            z-index: 200;
+            transition: bottom 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .bottom-sheet.active {
+            bottom: 0;
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 4px;
+            background: #666;
+            border-radius: 2px;
+            margin: 12px auto;
+        }
+
+        .sheet-content {
+            padding: 0 20px 40px 20px;
+        }
+
+        .sheet-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .sheet-section {
+            margin-bottom: 24px;
+        }
+
+        .sheet-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sheet-section p {
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            color: #ddd;
+        }
+
+        .sheet-actions {
+            display: flex;
+            gap: 12px;
+            padding: 16px 20px;
+            background: #0d0d0d;
+            border-top: 1px solid #333;
+        }
+
+        .sheet-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sheet-btn-primary {
+            background: #2c5f2d;
+            color: white;
+        }
+
+        .sheet-btn-secondary {
+            background: #333;
+            color: white;
+        }
+
+        .sheet-btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            z-index: 300;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-header {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #333;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #888;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #2c5f2d;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .media-upload {
+            border: 2px dashed #333;
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #1a1a1a;
+        }
+
+        .media-upload:hover {
+            border-color: #2c5f2d;
+        }
+
+        .media-upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .media-preview {
+            position: relative;
+            margin-top: 16px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .media-preview img,
+        .media-preview video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .media-remove {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.8);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Empty State */
+        .empty-state {
+            position: fixed;
+            top: 160px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 160px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .empty-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .empty-text {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        /* Backdrop */
+        .backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.7);
+            z-index: 199;
+            display: none;
+        }
+
+        .backdrop.active {
+            display: block;
+        }
+
+        /* Settings */
+        .settings-panel {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #333;
+            cursor: pointer;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-label {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .settings-value {
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Categories */
+        .category-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .category-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:active {
+            border-color: #2c5f2d;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .category-icon {
+            font-size: 32px;
+        }
+
+        .category-count {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .category-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .category-add-btn {
+            width: 100%;
+            padding: 10px;
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Install Banner -->
+    <div class="install-banner" id="installBanner">
+        <div class="install-text">
+            <div class="install-title">🌈 Install Recipe Keeper</div>
+            <div class="install-subtitle">Colorful gradient icon • Works offline</div>
+        </div>
+        <button class="install-btn" id="installBtn">Install</button>
+        <button class="install-close" onclick="closeInstallBanner()">×</button>
+    </div>
+
+    <!-- Manual Install Instructions (shows if PWA doesn't work) -->
+    <div class="install-banner" id="manualInstallBanner" style="background: #4f5bd5; display: none;">
+        <div class="install-text">
+            <div class="install-title">📱 Add to Home Screen</div>
+            <div class="install-subtitle" id="manualInstructions">Tap browser menu → Add to Home Screen</div>
+        </div>
+        <button class="install-close" onclick="closeManualBanner()">×</button>
+    </div>
+
+    <!-- Header -->
+    <div class="top-bar">
+        <div class="header-content">
+            <h1 class="app-title" onclick="changeName()">
+                <span id="ownerName">My</span> Recipe Keeper
+            </h1>
+            <p class="app-subtitle">Swipe to browse recipes</p>
+        </div>
+        <div class="header-actions">
+            <button class="top-btn" onclick="openCategories()">📁 Categories</button>
+            <button class="top-btn" onclick="openAddModal()">➕ Add Recipe</button>
+            <button class="top-btn" onclick="openSettings()">⚙️ Settings</button>
+        </div>
+    </div>
+
+    <!-- Feed -->
+    <div class="feed" id="feed"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-icon">🍳</div>
+        <div class="empty-title">No Recipes Yet</div>
+        <div class="empty-text">Tap the ➕ button above to add your first recipe!</div>
+    </div>
+
+    <!-- Bottom Sheet -->
+    <div class="bottom-sheet" id="recipeSheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-content" id="sheetContent"></div>
+        <div class="sheet-actions">
+            <button class="sheet-btn sheet-btn-secondary" onclick="editCurrentRecipe()">Edit</button>
+            <button class="sheet-btn sheet-btn-danger" onclick="deleteCurrentRecipe()">Delete</button>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle">Add Recipe</h2>
+            <button class="top-btn" onclick="closeAddModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <form id="recipeForm" onsubmit="saveRecipe(event)">
+                <div class="form-group">
+                    <label class="form-label">Recipe Name *</label>
+                    <input type="text" class="form-input" id="recipeName" placeholder="Enter recipe name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category *</label>
+                    <select class="form-select" id="recipeCategory" required>
+                        <option value="">Select category</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Photo or Video</label>
+                    <input type="file" id="mediaInput" accept="image/*,video/*" style="display: none;" onchange="handleMediaUpload(event)">
+                    <div class="media-upload" onclick="document.getElementById('mediaInput').click()">
+                        <div class="media-upload-icon">📸</div>
+                        <div class="media-upload-text">Tap to add photo or video</div>
+                    </div>
+                    <div id="mediaPreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ingredients *</label>
+                    <textarea class="form-textarea" id="recipeIngredients" placeholder="List ingredients..." required></textarea>
+                    <input type="file" id="ingredientsImageInput" accept="image/*" capture="environment" style="display: none;" onchange="handleIngredientsImage(event)">
+                    <button type="button" class="sheet-btn sheet-btn-secondary" onclick="document.getElementById('ingredientsImageInput').click()" style="width: 100%; margin-top: 10px;">
+                        📷 Take/Upload Ingredients Photo
+                    </button>
+                    <div id="ingredientsImagePreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Instructions *</label>
+                    <textarea class="form-textarea" id="recipeInstructions" placeholder="Write cooking instructions..." required></textarea>
+                    <input type="file" id="instructionsImageInput" accept="image/*" capture="environment" style="display: none;" onchange="handleInstructionsImage(event)">
+                    <button type="button" class="sheet-btn sheet-btn-secondary" onclick="document.getElementById('instructionsImageInput').click()" style="width: 100%; margin-top: 10px;">
+                        📷 Take/Upload Directions Photo
+                    </button>
+                    <div id="instructionsImagePreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notes (Optional)</label>
+                    <textarea class="form-textarea" id="recipeNotes" placeholder="Add any special notes..."></textarea>
+                </div>
+
+                <button type="submit" class="sheet-btn sheet-btn-primary" style="width: 100%;">Save Recipe</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Categories Modal -->
+    <div class="modal" id="categoriesModal">
+        <div class="modal-header">
+            <h2 class="modal-title">Categories</h2>
+            <button class="top-btn" onclick="closeCategories()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="category-grid" id="categoryGrid"></div>
+            <button class="sheet-btn sheet-btn-primary" onclick="addCustomCategory()" style="width: 100%; margin-top: 20px;">
+                ➕ Add Custom Category
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-header">
+            <h2 class="modal-title">Settings</h2>
+            <button class="top-btn" onclick="closeSettings()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="settings-panel">
+                <div class="settings-item" onclick="changeName()">
+                    <div class="settings-label">👤 Personalize Name</div>
+                    <div class="settings-value">Change "My" to your name</div>
+                </div>
+                <div class="settings-item" onclick="toggleTheme()">
+                    <div class="settings-label">🌓 Theme</div>
+                    <div class="settings-value" id="themeValue">Dark Mode</div>
+                </div>
+                <div class="settings-item" onclick="showAbout()">
+                    <div class="settings-label">ℹ️ About</div>
+                    <div class="settings-value">App info</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="backdrop" id="backdrop" onclick="closeAllModals()"></div>
+
+    <script>
+        // PWA Setup
+        const manifestJSON = {
+            name: "My Recipe Keeper",
+            short_name: "Recipes",
+            description: "A TikTok-style recipe collection app",
+            start_url: window.location.href,
+            display: "standalone",
+            background_color: "#000000",
+            theme_color: "#d62976",
+            orientation: "portrait",
+            icons: [
+                {
+                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='ig' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' style='stop-color:%23feda75'/%3E%3Cstop offset='25%25' style='stop-color:%23fa7e1e'/%3E%3Cstop offset='50%25' style='stop-color:%23d62976'/%3E%3Cstop offset='75%25' style='stop-color:%23962fbf'/%3E%3Cstop offset='100%25' style='stop-color:%234f5bd5'/%3E%3C/linearGradient%3E%3Cfilter id='shadow'%3E%3CfeDropShadow dx='0' dy='5' stdDeviation='10' flood-opacity='0.2'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23ig)'/%3E%3Cg filter='url(%23shadow)'%3E%3Ccircle cx='180' cy='230' r='70' fill='white'/%3E%3Ccircle cx='332' cy='230' r='70' fill='white'/%3E%3Ccircle cx='256' cy='165' r='70' fill='white'/%3E%3Crect x='90' y='310' width='332' height='58' fill='white' rx='10'/%3E%3C/g%3E%3C/svg%3E",
+                    sizes: "512x512",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                },
+                {
+                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='ig' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' style='stop-color:%23feda75'/%3E%3Cstop offset='25%25' style='stop-color:%23fa7e1e'/%3E%3Cstop offset='50%25' style='stop-color:%23d62976'/%3E%3Cstop offset='75%25' style='stop-color:%23962fbf'/%3E%3Cstop offset='100%25' style='stop-color:%234f5bd5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' fill='url(%23ig)'/%3E%3Ccircle cx='68' cy='86' r='26' fill='white'/%3E%3Ccircle cx='124' cy='86' r='26' fill='white'/%3E%3Ccircle cx='96' cy='62' r='26' fill='white'/%3E%3Crect x='34' y='116' width='124' height='22' fill='white' rx='4'/%3E%3C/svg%3E",
+                    sizes: "192x192",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                }
+            ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestJSON)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                self.addEventListener('install', (e) => {
+                    e.waitUntil(
+                        caches.open('recipe-keeper-v1').then((cache) => {
+                            return cache.addAll(['/']);
+                        })
+                    );
+                });
+
+                self.addEventListener('fetch', (e) => {
+                    e.respondWith(
+                        caches.match(e.request).then((response) => {
+                            return response || fetch(e.request);
+                        })
+                    );
+                });
+            `;
+
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swURL = URL.createObjectURL(swBlob);
+
+            navigator.serviceWorker.register(swURL).catch(() => {
+                console.log('Service worker registration failed');
+            });
+        }
+
+        // Install prompt
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            if (!localStorage.getItem('installDismissed')) {
+                document.getElementById('installBanner').classList.add('show');
+            }
+        });
+
+        document.getElementById('installBtn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                closeInstallBanner();
+            }
+        });
+
+        function closeInstallBanner() {
+            document.getElementById('installBanner').classList.remove('show');
+            localStorage.setItem('installDismissed', 'true');
+        }
+
+        function closeManualBanner() {
+            document.getElementById('manualInstallBanner').style.display = 'none';
+            localStorage.setItem('manualInstallDismissed', 'true');
+        }
+
+        // Show manual install instructions if PWA not available
+        setTimeout(() => {
+            const manualBanner = document.getElementById('manualInstallBanner');
+            const installBanner = document.getElementById('installBanner');
+            
+            // If PWA install banner didn't show and not dismissed
+            if (!installBanner.classList.contains('show') && 
+                !localStorage.getItem('manualInstallDismissed')) {
+                
+                // Detect device and show appropriate instructions
+                const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+                const isAndroid = /Android/.test(navigator.userAgent);
+                const instructions = document.getElementById('manualInstructions');
+                
+                if (isIOS) {
+                    instructions.textContent = '🍎 Safari: Tap Share → Add to Home Screen';
+                } else if (isAndroid) {
+                    instructions.textContent = '📱 Chrome: Tap ⋮ menu → Add to Home Screen';
+                } else {
+                    instructions.textContent = 'Browser menu → Add to Home Screen';
+                }
+                
+                manualBanner.style.display = 'flex';
+            }
+        }, 3000); // Wait 3 seconds to see if PWA prompt appears
+
+        // App Code
+        let recipes = [];
+        let currentIndex = 0;
+        let currentRecipeId = null;
+        let likedRecipes = new Set();
+        let customCategories = [];
+        let editingId = null;
+        let uploadedMedia = null;
+        let ingredientsImage = null;
+        let instructionsImage = null;
+
+        const DEFAULT_CATEGORIES = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Appetizer', 'Soup', 'Salad', 'Baking', 'Beverages', 'Other'];
+
+        function init() {
+            loadData();
+            renderFeed();
+            updateCategoryGrid();
+            loadPersonalization();
+        }
+
+        function loadData() {
+            const stored = localStorage.getItem('tikRecipes');
+            if (stored) {
+                try {
+                    recipes = JSON.parse(stored);
+                } catch(e) {
+                    recipes = [];
+                }
+            }
+
+            const liked = localStorage.getItem('likedRecipes');
+            if (liked) {
+                try {
+                    likedRecipes = new Set(JSON.parse(liked));
+                } catch(e) {
+                    likedRecipes = new Set();
+                }
+            }
+
+            const custom = localStorage.getItem('customCategories');
+            if (custom) {
+                try {
+                    customCategories = JSON.parse(custom);
+                } catch(e) {
+                    customCategories = [];
+                }
+            }
+        }
+
+        function saveRecipes() {
+            localStorage.setItem('tikRecipes', JSON.stringify(recipes));
+        }
+
+        function saveLiked() {
+            localStorage.setItem('likedRecipes', JSON.stringify([...likedRecipes]));
+        }
+
+        function saveCustomCategories() {
+            localStorage.setItem('customCategories', JSON.stringify(customCategories));
+        }
+
+        function renderFeed() {
+            const feed = document.getElementById('feed');
+            const emptyState = document.getElementById('emptyState');
+
+            if (recipes.length === 0) {
+                feed.innerHTML = '';
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            feed.innerHTML = recipes.map((recipe, index) => {
+                const emoji = getEmoji(recipe.category);
+                const preview = recipe.ingredients.split('\n')[0] || '';
+                
+                return `
+                    <div class="recipe-card" data-index="${index}">
+                        ${recipe.media ? 
+                            (recipe.mediaType === 'video' ?
+                                `<video class="recipe-media" src="${recipe.media}" loop muted playsinline></video>` :
+                                `<img class="recipe-media" src="${recipe.media}" alt="${recipe.name}">`) :
+                            `<div class="recipe-placeholder">${emoji}</div>`
+                        }
+                        <div class="recipe-info">
+                            <div class="recipe-category">${recipe.category}</div>
+                            <div class="recipe-name">${recipe.name}</div>
+                            <div class="recipe-preview">${preview}</div>
+                        </div>
+                        <div class="side-actions">
+                            <div class="action-btn ${likedRecipes.has(recipe.id) ? 'liked' : ''}" onclick="toggleLike(${recipe.id})">
+                                <div class="action-icon">${likedRecipes.has(recipe.id) ? '❤️' : '🤍'}</div>
+                                <div class="action-label">Like</div>
+                            </div>
+                            <div class="action-btn" onclick="searchOnline()">
+                                <div class="action-icon">🌐</div>
+                                <div class="action-label">Search</div>
+                            </div>
+                            <div class="action-btn" onclick="openRecipeDetails()">
+                                <div class="action-icon">📋</div>
+                                <div class="action-label">Recipe</div>
+                            </div>
+                            <div class="action-btn" onclick="shareRecipe()">
+                                <div class="action-icon">📤</div>
+                                <div class="action-label">Share</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateCurrentRecipe();
+            handleVideoPlayback();
+        }
+
+        function handleVideoPlayback() {
+            const feed = document.getElementById('feed');
+            const videos = feed.querySelectorAll('video');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.play();
+                    } else {
+                        entry.target.pause();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            videos.forEach(video => observer.observe(video));
+
+            feed.addEventListener('scroll', () => {
+                const cards = document.querySelectorAll('.recipe-card');
+                let closestIndex = 0;
+                let closestDistance = Infinity;
+
+                cards.forEach((card, index) => {
+                    const rect = card.getBoundingClientRect();
+                    const distance = Math.abs(rect.top);
+                    if (distance < closestDistance) {
+                        closestDistance = distance;
+                        closestIndex = index;
+                    }
+                });
+
+                currentIndex = closestIndex;
+                updateCurrentRecipe();
+            });
+        }
+
+        function updateCurrentRecipe() {
+            if (recipes[currentIndex]) {
+                currentRecipeId = recipes[currentIndex].id;
+            }
+        }
+
+        function toggleLike(recipeId) {
+            if (!recipeId) recipeId = currentRecipeId;
+            
+            if (likedRecipes.has(recipeId)) {
+                likedRecipes.delete(recipeId);
+            } else {
+                likedRecipes.add(recipeId);
+            }
+            
+            saveLiked();
+            renderFeed();
+        }
+
+        function searchOnline() {
+            const recipe = recipes[currentIndex];
+            if (!recipe) return;
+
+            const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(recipe.name + ' recipe')}`;
+            window.open(searchUrl, '_blank');
+        }
+
+        function openRecipeDetails() {
+            const recipe = recipes[currentIndex];
+            if (!recipe) return;
+
+            const content = document.getElementById('sheetContent');
+            content.innerHTML = `
+                <h2 class="sheet-title">${recipe.name}</h2>
+                <div class="sheet-section">
+                    <h3>Category</h3>
+                    <p>${recipe.category}</p>
+                </div>
+                <div class="sheet-section">
+                    <h3>Ingredients</h3>
+                    ${recipe.ingredientsImage ? `
+                        <div style="margin-bottom: 10px;">
+                            <img src="${recipe.ingredientsImage}" style="width: 100%; max-width: 400px; border-radius: 8px; margin-bottom: 10px;" alt="Ingredients">
+                        </div>
+                    ` : ''}
+                    <p>${recipe.ingredients}</p>
+                </div>
+                <div class="sheet-section">
+                    <h3>Instructions</h3>
+                    ${recipe.instructionsImage ? `
+                        <div style="margin-bottom: 10px;">
+                            <img src="${recipe.instructionsImage}" style="width: 100%; max-width: 400px; border-radius: 8px; margin-bottom: 10px;" alt="Instructions">
+                        </div>
+                    ` : ''}
+                    <p>${recipe.instructions}</p>
+                </div>
+                ${recipe.notes ? `
+                <div class="sheet-section">
+                    <h3>Notes</h3>
+                    <p>${recipe.notes}</p>
+                </div>
+                ` : ''}
+            `;
+
+            document.getElementById('recipeSheet').classList.add('active');
+            document.getElementById('backdrop').classList.add('active');
+        }
+
+        function closeRecipeDetails() {
+            document.getElementById('recipeSheet').classList.remove('active');
+            document.getElementById('backdrop').classList.remove('active');
+        }
+
+        function shareRecipe() {
+            const recipe = recipes[currentIndex];
+            if (!recipe) return;
+
+            const text = `${recipe.name}\n\nIngredients:\n${recipe.ingredients}\n\nInstructions:\n${recipe.instructions}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: recipe.name,
+                    text: text
+                });
+            } else {
+                alert('Recipe copied to share:\n\n' + text);
+            }
+        }
+
+        function openAddModal() {
+            editingId = null;
+            uploadedMedia = null;
+            ingredientsImage = null;
+            instructionsImage = null;
+            document.getElementById('modalTitle').textContent = 'Add Recipe';
+            document.getElementById('recipeForm').reset();
+            document.getElementById('mediaPreview').innerHTML = '';
+            document.getElementById('ingredientsImagePreview').innerHTML = '';
+            document.getElementById('instructionsImagePreview').innerHTML = '';
+            
+            updateCategoryDropdown();
+            document.getElementById('addModal').classList.add('active');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.remove('active');
+        }
+
+        function updateCategoryDropdown(selectedCategory = '') {
+            const select = document.getElementById('recipeCategory');
+            const allCategories = [...DEFAULT_CATEGORIES, ...customCategories];
+            
+            select.innerHTML = '<option value="">Select category</option>' +
+                allCategories.map(cat => `<option value="${cat}" ${cat === selectedCategory ? 'selected' : ''}>${cat}</option>`).join('');
+        }
+
+        function handleMediaUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                uploadedMedia = event.target.result;
+                const preview = document.getElementById('mediaPreview');
+                
+                if (file.type.startsWith('video/')) {
+                    preview.innerHTML = `
+                        <div class="media-preview">
+                            <video src="${uploadedMedia}" controls></video>
+                            <button class="media-remove" onclick="removeMedia()">✕</button>
+                        </div>
+                    `;
+                } else {
+                    preview.innerHTML = `
+                        <div class="media-preview">
+                            <img src="${uploadedMedia}">
+                            <button class="media-remove" onclick="removeMedia()">✕</button>
+                        </div>
+                    `;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeMedia() {
+            uploadedMedia = null;
+            document.getElementById('mediaPreview').innerHTML = '';
+            document.getElementById('mediaInput').value = '';
+        }
+
+        function handleIngredientsImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                ingredientsImage = event.target.result;
+                const preview = document.getElementById('ingredientsImagePreview');
+                preview.innerHTML = `
+                    <div class="media-preview">
+                        <img src="${ingredientsImage}" alt="Ingredients">
+                        <button class="media-remove" onclick="removeIngredientsImage()">✕</button>
+                    </div>
+                `;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeIngredientsImage() {
+            ingredientsImage = null;
+            document.getElementById('ingredientsImagePreview').innerHTML = '';
+            document.getElementById('ingredientsImageInput').value = '';
+        }
+
+        function handleInstructionsImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                instructionsImage = event.target.result;
+                const preview = document.getElementById('instructionsImagePreview');
+                preview.innerHTML = `
+                    <div class="media-preview">
+                        <img src="${instructionsImage}" alt="Instructions">
+                        <button class="media-remove" onclick="removeInstructionsImage()">✕</button>
+                    </div>
+                `;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeInstructionsImage() {
+            instructionsImage = null;
+            document.getElementById('instructionsImagePreview').innerHTML = '';
+            document.getElementById('instructionsImageInput').value = '';
+        }
+
+        function saveRecipe(e) {
+            e.preventDefault();
+
+            const recipe = {
+                id: editingId || Date.now(),
+                name: document.getElementById('recipeName').value,
+                category: document.getElementById('recipeCategory').value,
+                ingredients: document.getElementById('recipeIngredients').value,
+                instructions: document.getElementById('recipeInstructions').value,
+                notes: document.getElementById('recipeNotes').value,
+                media: uploadedMedia,
+                mediaType: uploadedMedia && uploadedMedia.startsWith('data:video/') ? 'video' : 'image',
+                ingredientsImage: ingredientsImage,
+                instructionsImage: instructionsImage
+            };
+
+            if (editingId) {
+                const index = recipes.findIndex(r => r.id === editingId);
+                recipes[index] = recipe;
+            } else {
+                recipes.push(recipe);
+            }
+
+            saveRecipes();
+            renderFeed();
+            closeAddModal();
+            updateCurrentRecipe();
+        }
+
+        function editCurrentRecipe() {
+            const recipe = recipes[currentIndex];
+            if (!recipe) return;
+
+            editingId = recipe.id;
+            uploadedMedia = recipe.media || null;
+            ingredientsImage = recipe.ingredientsImage || null;
+            instructionsImage = recipe.instructionsImage || null;
+
+            document.getElementById('modalTitle').textContent = 'Edit Recipe';
+            document.getElementById('recipeName').value = recipe.name;
+            document.getElementById('recipeIngredients').value = recipe.ingredients;
+            document.getElementById('recipeInstructions').value = recipe.instructions;
+            document.getElementById('recipeNotes').value = recipe.notes || '';
+
+            updateCategoryDropdown(recipe.category);
+
+            if (recipe.media) {
+                const preview = document.getElementById('mediaPreview');
+                if (recipe.mediaType === 'video') {
+                    preview.innerHTML = `
+                        <div class="media-preview">
+                            <video src="${recipe.media}" controls></video>
+                            <button class="media-remove" onclick="removeMedia()">✕</button>
+                        </div>
+                    `;
+                } else {
+                    preview.innerHTML = `
+                        <div class="media-preview">
+                            <img src="${recipe.media}">
+                            <button class="media-remove" onclick="removeMedia()">✕</button>
+                        </div>
+                    `;
+                }
+            }
+
+            if (recipe.ingredientsImage) {
+                const preview = document.getElementById('ingredientsImagePreview');
+                preview.innerHTML = `
+                    <div class="media-preview">
+                        <img src="${recipe.ingredientsImage}" alt="Ingredients">
+                        <button class="media-remove" onclick="removeIngredientsImage()">✕</button>
+                    </div>
+                `;
+            }
+
+            if (recipe.instructionsImage) {
+                const preview = document.getElementById('instructionsImagePreview');
+                preview.innerHTML = `
+                    <div class="media-preview">
+                        <img src="${recipe.instructionsImage}" alt="Instructions">
+                        <button class="media-remove" onclick="removeInstructionsImage()">✕</button>
+                    </div>
+                `;
+            }
+
+            closeRecipeDetails();
+            document.getElementById('addModal').classList.add('active');
+        }
+
+        function deleteCurrentRecipe() {
+            if (!confirm('Delete this recipe?')) return;
+
+            recipes = recipes.filter(r => r.id !== currentRecipeId);
+            saveRecipes();
+            renderFeed();
+            closeRecipeDetails();
+        }
+
+        function openCategories() {
+            updateCategoryGrid();
+            document.getElementById('categoriesModal').classList.add('active');
+        }
+
+        function closeCategories() {
+            document.getElementById('categoriesModal').classList.remove('active');
+        }
+
+        function updateCategoryGrid() {
+            const grid = document.getElementById('categoryGrid');
+            const allCategories = [...DEFAULT_CATEGORIES, ...customCategories];
+            
+            grid.innerHTML = allCategories.map(category => {
+                const emoji = getEmoji(category);
+                const count = recipes.filter(r => r.category === category).length;
+                const isCustom = customCategories.includes(category);
+                
+                return `
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">${emoji}</div>
+                            <div class="category-count">${count} recipe${count !== 1 ? 's' : ''}</div>
+                        </div>
+                        <div class="category-name">${category}</div>
+                        <button class="category-add-btn" onclick="addRecipeToCategory('${category}')">
+                            ➕ Add Recipe
+                        </button>
+                        ${isCustom ? `<button class="sheet-btn sheet-btn-danger" onclick="deleteCategory('${category}')" style="width: 100%; margin-top: 8px;">Delete</button>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addRecipeToCategory(category) {
+            closeCategories();
+            openAddModal();
+            document.getElementById('recipeCategory').value = category;
+        }
+
+        function addCustomCategory() {
+            const name = prompt('Enter category name:');
+            if (!name) return;
+            
+            if (DEFAULT_CATEGORIES.includes(name) || customCategories.includes(name)) {
+                alert('Category already exists!');
+                return;
+            }
+            
+            customCategories.push(name);
+            saveCustomCategories();
+            updateCategoryGrid();
+        }
+
+        function deleteCategory(category) {
+            const recipesInCategory = recipes.filter(r => r.category === category);
+            
+            if (recipesInCategory.length > 0) {
+                if (!confirm(`This category has ${recipesInCategory.length} recipe(s). They will be moved to "Other". Continue?`)) {
+                    return;
+                }
+                recipesInCategory.forEach(recipe => {
+                    recipe.category = 'Other';
+                });
+                saveRecipes();
+            }
+            
+            customCategories = customCategories.filter(c => c !== category);
+            saveCustomCategories();
+            updateCategoryGrid();
+            renderFeed();
+        }
+
+        function getEmoji(category) {
+            const emojiMap = {
+                'Breakfast': '🍳',
+                'Lunch': '🍱',
+                'Dinner': '🍽️',
+                'Dessert': '🍰',
+                'Appetizer': '🥗',
+                'Soup': '🍲',
+                'Salad': '🥗',
+                'Baking': '🥐',
+                'Beverages': '🥤',
+                'Other': '🍴'
+            };
+            return emojiMap[category] || '🍽️';
+        }
+
+        function openSettings() {
+            updateThemeLabel();
+            document.getElementById('settingsModal').classList.add('active');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        function changeName() {
+            const current = document.getElementById('ownerName').textContent;
+            const newName = prompt('Enter your name:', current);
+            if (newName) {
+                document.getElementById('ownerName').textContent = newName;
+                localStorage.setItem('ownerName', newName);
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const theme = document.body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+            updateThemeLabel();
+        }
+
+        function updateThemeLabel() {
+            const label = document.getElementById('themeValue');
+            label.textContent = document.body.classList.contains('light-mode') ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function loadPersonalization() {
+            const ownerName = localStorage.getItem('ownerName');
+            if (ownerName) {
+                document.getElementById('ownerName').textContent = ownerName;
+            }
+
+            const theme = localStorage.getItem('theme');
+            if (theme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+        }
+
+        function showAbout() {
+            alert('My Recipe Keeper\n\nA TikTok-style recipe collection app\n\nFeatures:\n• Swipe to browse recipes\n• Add photos and videos\n• Capture ingredients & directions photos\n• Organize by categories\n• Dark/Light mode toggle\n• Works offline\n• Install as an app!');
+        }
+
+        function closeAllModals() {
+            closeRecipeDetails();
+        }
+
+        // Initialize
+        init();
+        updateCurrentRecipe();
+    </script>
+</body>
+</html>
